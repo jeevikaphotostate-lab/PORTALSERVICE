@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital All Service</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#f4f6f8;
+}
+header{
+  background:#0d6efd;
+  color:#fff;
+  padding:20px;
+  text-align:center;
+}
+nav{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  background:#fff;
+  padding:10px;
+  box-shadow:0 2px 4px rgba(0,0,0,.1);
+}
+nav button{
+  padding:8px 14px;
+  border:none;
+  background:#0d6efd;
+  color:#fff;
+  cursor:pointer;
+  border-radius:4px;
+}
+.container{
+  padding:15px;
+}
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:12px;
+}
+.service{
+  background:#fff;
+  padding:12px;
+  border-radius:6px;
+  box-shadow:0 2px 6px rgba(0,0,0,.1);
+}
+.service span{
+  font-size:12px;
+  color:#666;
+}
+.service a{
+  display:block;
+  margin-top:5px;
+  color:#0d6efd;
+  font-weight:bold;
+  text-decoration:none;
+}
+#admin{
+  display:none;
+}
+input,button{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+}
+footer{
+  background:#222;
+  color:#ccc;
+  text-align:center;
+  padding:12px;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DIGITAL ALL SERVICE</h1>
+  <p>All Digital & Government Services in One Place</p>
+</header>
+
+<nav>
+  <button onclick="showHome()">Home</button>
+  <button onclick="showAdmin()">Admin Panel</button>
+</nav>
+
+<!-- FRONTEND -->
+<div class="container" id="home">
+  <div class="services" id="services"></div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="container" id="admin">
+  <h3>Add New Service</h3>
+  <input id="cat" placeholder="Category">
+  <input id="name" placeholder="Service Name">
+  <input id="link" placeholder="Redirect Link">
+  <button onclick="addService()">Add Service</button>
+
+  <p style="color:red;font-size:13px;">
+    ⚠️ Free website me data browser memory me save hota hai.  
+    Real database ke liye PHP hosting chahiye.
+  </p>
+</div>
+
+<footer>
+  <p>This is a private service portal. We are not affiliated with any government authority.</p>
+</footer>
+
+<script>
+// DEFAULT SERVICES
+let services = [
+  {category:"Aadhaar", name:"Aadhaar Download", link:"https://myaadhaar.uidai.gov.in/"},
+  {category:"PAN", name:"New PAN Apply", link:"https://www.onlineservices.nsdl.com/"},
+  {category:"Voter", name:"Voter ID Services", link:"https://voters.eci.gov.in/"},
+  {category:"Health", name:"Ayushman Card", link:"https://pmjay.gov.in/"},
+  {category:"Labour", name:"e-Shram Card", link:"https://eshram.gov.in/"},
+  {category:"Business", name:"GST Portal", link:"https://www.gst.gov.in/"},
+  {category:"Transport", name:"Parivahan", link:"https://parivahan.gov.in/"},
+  {category:"Digital", name:"DigiLocker", link:"https://www.digilocker.gov.in/"}
+];
+
+// LOAD FROM LOCAL STORAGE
+if(localStorage.getItem("services")){
+  services = JSON.parse(localStorage.getItem("services"));
+}
+
+// SHOW SERVICES
+function loadServices(){
+  let box = document.getElementById("services");
+  box.innerHTML = "";
+  services.forEach(s=>{
+    box.innerHTML += `
+      <div class="service">
+        <span>${s.category}</span>
+        <a href="${s.link}" target="_blank">${s.name}</a>
+      </div>
+    `;
+  });
+}
+loadServices();
+
+// ADD SERVICE
+function addService(){
+  let s = {
+    category: cat.value,
+    name: name.value,
+    link: link.value
+  };
+  services.push(s);
+  localStorage.setItem("services", JSON.stringify(services));
+  loadServices();
+  alert("Service Added Successfully");
+  cat.value=name.value=link.value="";
+}
+
+// PAGE TOGGLE
+function showAdmin(){
+  home.style.display="none";
+  admin.style.display="block";
+}
+function showHome(){
+  admin.style.display="none";
+  home.style.display="block";
+}
+</script>
+
+</body>
+</html>
